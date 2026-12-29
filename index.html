@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRILLA TECH — building what's next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0C10;
+      color: #E8EDF2;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #00E0FF 0%, #7B5CFF 70%, #C15CFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+    /* NAV */
+    .navbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 0; flex-wrap: wrap; gap: 1rem;
+    }
+    .logo {
+      font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #FFFFFF 0%, #A0B0C0 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-decoration: none; display: flex; align-items: center; gap: 0.25rem;
+    }
+    .logo i {
+      background: linear-gradient(145deg, #00C2FF, #7B5CFF);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-size: 2.2rem;
+    }
+    .nav-links { display: flex; gap: 2.5rem; font-weight: 500; }
+    .nav-links a { color: #B0C0D0; text-decoration: none; transition: color 0.2s; font-size: 1.05rem; }
+    .nav-links a:hover { color: #FFFFFF; }
+
+    .btn {
+      display: inline-block; padding: 0.8rem 1.8rem; border-radius: 50px;
+      font-weight: 600; text-decoration: none; transition: all 0.25s ease;
+      border: none; cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: linear-gradient(145deg, #00C2FF, #7B5CFF);
+      color: #0A0C10; box-shadow: 0 12px 25px -8px rgba(0,194,255,0.35);
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -8px rgba(0,194,255,0.5);
+      background: linear-gradient(145deg, #20D0FF, #9B7CFF);
+    }
+    .btn-outline {
+      background: transparent; border: 1.5px solid #2E3A4A;
+      color: #E8EDF2; padding: 0.8rem 1.8rem;
+    }
+    .btn-outline:hover {
+      border-color: #00C2FF; background: rgba(0,194,255,0.05); transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4rem 0 5rem; flex-wrap: wrap; gap: 3rem;
+    }
+    .hero-content { flex: 1 1 400px; }
+    .hero-badge {
+      display: inline-block; background: rgba(0,194,255,0.12); color: #00E0FF;
+      font-weight: 500; padding: 0.35rem 1rem; border-radius: 50px;
+      font-size: 0.85rem; margin-bottom: 1.5rem;
+      border: 1px solid rgba(0,194,255,0.2);
+    }
+    .hero h1 {
+      font-size: 3.5rem; font-weight: 800; line-height: 1.2;
+      letter-spacing: -0.02em; margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.2rem; color: #A0B0C0; margin-bottom: 2.5rem; max-width: 550px;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-visual {
+      flex: 1 1 350px; display: flex; justify-content: center;
+      align-items: center; position: relative;
+    }
+    .tech-orb {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle at 30% 30%, #00E0FF, #7B5CFF, #2A1B4A);
+      border-radius: 50%; filter: blur(40px); opacity: 0.35; position: absolute;
+    }
+    .hero-card {
+      background: rgba(20,30,45,0.75); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 32px;
+      padding: 2rem; width: 100%; max-width: 380px;
+      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.6);
+      position: relative; z-index: 2;
+    }
+    .hero-card i {
+      font-size: 2.5rem;
+      background: linear-gradient(145deg, #00C2FF, #7B5CFF);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 1.5rem;
+    }
+    .hero-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .hero-card p { font-size: 1rem; color: #B0C0D0; margin-bottom: 1.5rem; }
+    .stat-row { display: flex; gap: 2rem; margin-top: 1.5rem; }
+    .stat-number {
+      font-size: 1.4rem; font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF, #A0B0C0);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .stat-label { color: #8899AA; font-size: 0.85rem; }
+
+    /* SECTION HEADERS */
+    .section-header { text-align: center; margin: 5rem 0 3rem; }
+    .section-header h2 {
+      font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .section-header p { color: #A0B0C0; max-width: 600px; margin: 0 auto; font-size: 1.15rem; }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem; margin: 3rem 0 5rem;
+    }
+    .service-card {
+      background: #12181F; border: 1px solid #1E2A36; border-radius: 24px;
+      padding: 2rem 1.8rem; transition: all 0.25s ease;
+      box-shadow: 0 8px 20px -12px rgba(0,0,0,0.8);
+    }
+    .service-card:hover {
+      border-color: #00C2FF; transform: translateY(-8px);
+      box-shadow: 0 25px 30px -15px rgba(0,194,255,0.2);
+    }
+    .service-icon {
+      font-size: 2.4rem; margin-bottom: 1.5rem;
+      background: linear-gradient(145deg, #00C2FF, #7B5CFF);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .service-card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; font-weight: 700; }
+    .service-card p { color: #A0B0C0; font-size: 0.98rem; margin-bottom: 1.2rem; }
+
+    /* PRINCIPLES (replaces testimonials) */
+    .principles-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem; margin: 3rem 0 5rem;
+    }
+    .principle-card {
+      background: #12181F; border: 1px solid #1E2A36; border-radius: 28px;
+      padding: 2rem; transition: border-color 0.2s;
+    }
+    .principle-card:hover { border-color: #7B5CFF; }
+    .principle-card i {
+      color: #7B5CFF; font-size: 1.8rem; margin-bottom: 1.2rem; opacity: 0.8;
+    }
+    .principle-card h4 { font-size: 1.3rem; margin-bottom: 0.7rem; font-weight: 700; }
+    .principle-card p { color: #A0B0C0; font-size: 0.98rem; }
+
+    /* PROCESS */
+    .process-steps {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 2rem; margin: 3rem 0 6rem;
+    }
+    .step {
+      flex: 1 1 200px; max-width: 250px; text-align: center;
+      padding: 1.8rem 1.2rem; background: #12181F;
+      border-radius: 30px; border: 1px solid #1E2A36;
+      transition: border-color 0.2s;
+    }
+    .step:hover { border-color: #7B5CFF; }
+    .step-number {
+      width: 48px; height: 48px;
+      background: linear-gradient(145deg, #00C2FF, #7B5CFF);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.4rem; color: #0A0C10; margin: 0 auto 1.5rem;
+    }
+    .step h4 { font-size: 1.3rem; margin-bottom: 0.7rem; font-weight: 700; }
+    .step p { color: #A0B0C0; font-size: 0.95rem; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #121A24 0%, #0F151D 100%);
+      border-radius: 60px; padding: 4rem 3rem; margin: 5rem 0;
+      text-align: center; border: 1px solid #1E2A36;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: -30%; left: -10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #00C2FF20, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-section h2 {
+      font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;
+      position: relative; z-index: 2;
+    }
+    .cta-section p {
+      color: #A0B0C0; font-size: 1.2rem; max-width: 600px;
+      margin: 0 auto 2.5rem; position: relative; z-index: 2;
+    }
+    .cta-buttons {
+      display: flex; gap: 1.2rem; justify-content: center;
+      flex-wrap: wrap; position: relative; z-index: 2;
+    }
+
+    /* FOOTER */
+    .footer { padding: 3rem 0 2rem; border-top: 1px solid #1E2A36; margin-top: 3rem; }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2.5rem; margin-bottom: 3rem;
+    }
+    .footer-col h4 { font-size: 1.2rem; margin-bottom: 1.2rem; font-weight: 700; }
+    .footer-col a {
+      display: block; color: #A0B0C0; text-decoration: none;
+      margin-bottom: 0.7rem; transition: color 0.2s; font-size: 0.95rem;
+    }
+    .footer-col a:hover { color: #00C2FF; }
+    .social-links { display: flex; gap: 1rem; font-size: 1.5rem; }
+    .social-links a { color: #A0B0C0; transition: color 0.2s; }
+    .social-links a:hover { color: #00C2FF; }
+    .footer-bottom {
+      text-align: center; padding-top: 2rem;
+      border-top: 1px solid #1E2A36; color: #6C7A8A; font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero { padding: 2rem 0 3rem; }
+      .navbar { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 1.5rem; flex-wrap: wrap; }
+      .section-header h2 { font-size: 2rem; }
+      .cta-section { padding: 2.5rem 1.5rem; }
+      .cta-section h2 { font-size: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 1.2rem; }
+      .hero h1 { font-size: 2rem; }
+      .btn { width: 100%; text-align: center; }
+      .hero-buttons { flex-direction: column; }
+      .stat-row { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="container">
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <i class="fas fa-cube"></i> TRILLA TECH
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#principles">Our approach</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container hero">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-rocket" style="margin-right: 6px;"></i> Now taking on first projects</span>
+        <h1>
+          <span class="gradient-text">TRILLA TECH</span><br>
+          is building what's next.
+        </h1>
+        <p>We're a new studio with big ambitions — fusing AI, cloud, and immersive engineering to turn bold ideas into real products. Early clients get our full focus.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary"><i class="fas fa-arrow-right" style="margin-right: 8px;"></i> Start a conversation</a>
+          <a href="#services" class="btn btn-outline">What we do</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="tech-orb"></div>
+        <div class="hero-card">
+          <i class="fas fa-microchip"></i>
+          <h3>Built for what's next</h3>
+          <p>We're starting fresh — no legacy baggage, just modern tools, sharp thinking, and a commitment to shipping work we're proud of.</p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-number">New</div>
+              <div class="stat-label">Studio, fresh perspective</div>
+            </div>
+            <div>
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Focus on your project</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container">
+      <div class="section-header">
+        <h2>What we <span class="gradient-text">do</span></h2>
+        <p>Focused capabilities we're building our studio around — and happy to go deep on with you.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-robot"></i></div>
+          <h3>AI & ML</h3>
+          <p>Custom models, LLM integration, and intelligent automation that gives your product a cognitive edge.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cloud"></i></div>
+          <h3>Cloud & DevOps</h3>
+          <p>Scalable infrastructure, CI/CD pipelines, and modern deployment practices built for reliability.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Web & Mobile Apps</h3>
+          <p>Fast, beautiful cross-platform applications that feel native and scale with your ambitions.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Data & Analytics</h3>
+          <p>Modern data stacks and dashboards that turn raw information into decisions you can act on.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles" class="container">
+      <div class="section-header">
+        <h2>How we <span class="gradient-text">think</span></h2>
+        <p>The principles guiding our work as we grow — no fluff, just how we operate.</p>
+      </div>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <i class="fas fa-handshake"></i>
+          <h4>Radical transparency</h4>
+          <p>Weekly demos, open roadmaps, and honest conversations about what's working and what isn't.</p>
+        </div>
+        <div class="principle-card">
+          <i class="fas fa-bolt"></i>
+          <h4>Momentum over perfection</h4>
+          <p>We ship early, learn fast, and iterate with you — so progress is always visible and real.</p>
+        </div>
+        <div class="principle-card">
+          <i class="fas fa-code"></i>
+          <h4>Craft in the details</h4>
+          <p>Clean architecture, thoughtful interfaces, and code we'd be proud to inherit ourselves.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="container">
+      <div class="section-header">
+        <h2>How we <span class="gradient-text">work</span></h2>
+        <p>A simple, collaborative process that keeps you in the loop from day one.</p>
+      </div>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Discover</h4>
+          <p>We dig into your goals, users, and constraints to shape a winning strategy.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Design</h4>
+          <p>Rapid prototyping and user-centred design to validate the experience early.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Build</h4>
+          <p>Agile development with weekly demos and rock-solid engineering practices.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h4>Launch & Scale</h4>
+          <p>Seamless deployment, monitoring, and continuous iteration for growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="container">
+      <div class="cta-section">
+        <h2>Let's build something <span class="gradient-text">together</span></h2>
+        <p>We're early-stage and hungry to collaborate. Tell us what you're working on — we'll respond within 24 hours with honest thoughts and next steps.</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-primary"><i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Book a call</a>
+          <a href="#" class="btn btn-outline"><i class="fas fa-envelope" style="margin-right: 8px;"></i> hello@trillatech.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="container footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>TRILLA TECH</h4>
+        <p style="color: #8899AA; font-size: 0.9rem; max-width: 220px;">A new studio engineering the next generation of intelligent digital products.</p>
+        <div class="social-links" style="margin-top: 1.5rem;">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">AI & Machine Learning</a>
+        <a href="#">Cloud & DevOps</a>
+        <a href="#">Web & Mobile Apps</a>
+        <a href="#">Data & Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">hello@trillatech.com</a>
+        <a href="#">Book a call</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 TRILLA TECH. All rights reserved. Built with <i class="fas fa-heart" style="color: #7B5CFF;"></i> for what's next.
+    </div>
+  </footer>
+
+</body>
+</html>
