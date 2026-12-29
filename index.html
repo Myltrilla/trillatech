@@ -149,7 +149,109 @@
     .service-card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; font-weight: 700; }
     .service-card p { color: #A0B0C0; font-size: 0.98rem; margin-bottom: 1.2rem; }
 
-    /* PRINCIPLES (replaces testimonials) */
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0 5rem;
+    }
+    .project-card {
+      background: #12181F;
+      border: 1px solid #1E2A36;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 20px -12px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      border-color: #7B5CFF;
+      transform: translateY(-6px);
+      box-shadow: 0 25px 35px -15px rgba(123, 92, 255, 0.25);
+    }
+    .project-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0B1017;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover .project-media img {
+      transform: scale(1.05);
+    }
+    .project-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 12, 16, 0.25);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .project-media.has-video .project-play {
+      opacity: 1;
+      background: rgba(10, 12, 16, 0.35);
+    }
+    .project-play i {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #00C2FF, #7B5CFF);
+      color: #0A0C10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 10px 30px rgba(0, 194, 255, 0.4);
+      transition: transform 0.2s ease;
+    }
+    .project-media.has-video:hover .project-play i {
+      transform: scale(1.1);
+    }
+    .project-body {
+      padding: 1.6rem 1.5rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      background: rgba(0, 194, 255, 0.1);
+      color: #00E0FF;
+      border: 1px solid rgba(0, 194, 255, 0.2);
+    }
+    .project-body h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    .project-body p {
+      color: #A0B0C0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    /* PRINCIPLES */
     .principles-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 2rem; margin: 3rem 0 5rem;
@@ -232,6 +334,152 @@
       border-top: 1px solid #1E2A36; color: #6C7A8A; font-size: 0.9rem;
     }
 
+    /* ====== CONTACT MODAL ====== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(5, 8, 12, 0.85);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem; z-index: 1000;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal-box {
+      background: #10161E;
+      border: 1px solid #1E2A36;
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.8);
+      animation: modalPop 0.25s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: #1A222C; border: none; color: #A0B0C0;
+      width: 38px; height: 38px; border-radius: 50%;
+      cursor: pointer; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: #25303C; color: #FFFFFF; }
+
+    .modal-box h3 {
+      font-size: 1.7rem; font-weight: 800; margin-bottom: 0.4rem;
+    }
+    .modal-box .modal-sub {
+      color: #A0B0C0; font-size: 0.98rem; margin-bottom: 1.8rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.88rem; font-weight: 600;
+      color: #B0C0D0; margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: #0B1017;
+      border: 1px solid #24303C;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      color: #E8EDF2;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #00C2FF;
+      box-shadow: 0 0 0 3px rgba(0, 194, 255, 0.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .modal-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.95rem;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      text-align: center;
+      min-height: 1.2rem;
+    }
+    .form-status.success { color: #25D366; }
+    .form-status.error { color: #FF6B8A; }
+
+    .modal-divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 1.6rem 0 1.2rem; color: #6C7A8A; font-size: 0.85rem;
+    }
+    .modal-divider::before,
+    .modal-divider::after {
+      content: ''; flex: 1; height: 1px; background: #1E2A36;
+    }
+    .phone-link-box {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      background: #0B1017; border: 1px solid #24303C;
+      border-radius: 14px; padding: 0.85rem 1rem;
+      color: #00E0FF; text-decoration: none; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .phone-link-box:hover {
+      border-color: #00C2FF;
+      background: rgba(0, 194, 255, 0.06);
+    }
+
+    /* ====== VIDEO MODAL ====== */
+    .video-modal-overlay {
+      position: fixed; inset: 0; background: rgba(5, 8, 12, 0.92);
+      backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem; z-index: 1100;
+    }
+    .video-modal-overlay.active { display: flex; }
+    .video-modal-box {
+      width: 100%;
+      max-width: 960px;
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid #1E2A36;
+      background: #000;
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.9);
+      animation: modalPop 0.25s ease;
+    }
+    .video-modal-box iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: none;
+    }
+    .video-modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(10, 12, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E8EDF2;
+      width: 42px; height: 42px; border-radius: 50%;
+      cursor: pointer; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+      transition: all 0.2s;
+    }
+    .video-modal-close:hover {
+      background: #00C2FF;
+      color: #0A0C10;
+    }
+
     /* RESPONSIVE */
     @media (max-width: 768px) {
       .hero h1 { font-size: 2.5rem; }
@@ -248,6 +496,7 @@
       .btn { width: 100%; text-align: center; }
       .hero-buttons { flex-direction: column; }
       .stat-row { flex-direction: column; gap: 1rem; }
+      .modal-box { padding: 2rem 1.5rem; }
     }
   </style>
 </head>
@@ -261,11 +510,12 @@
       </a>
       <div class="nav-links">
         <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
         <a href="#principles">Our approach</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </div>
-      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <button class="btn btn-primary" onclick="openModal()">Get in touch</button>
     </nav>
   </header>
 
@@ -280,7 +530,7 @@
         </h1>
         <p>We're a new studio with big ambitions — fusing AI, cloud, and immersive engineering to turn bold ideas into real products. Early clients get our full focus.</p>
         <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary"><i class="fas fa-arrow-right" style="margin-right: 8px;"></i> Start a conversation</a>
+          <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-arrow-right" style="margin-right: 8px;"></i> Start a conversation</button>
           <a href="#services" class="btn btn-outline">What we do</a>
         </div>
       </div>
@@ -331,6 +581,17 @@
           <h3>Data & Analytics</h3>
           <p>Modern data stacks and dashboards that turn raw information into decisions you can act on.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ====== PROJECTS SECTION ====== -->
+    <section id="projects" class="container">
+      <div class="section-header">
+        <h2>Our <span class="gradient-text">projects</span></h2>
+        <p>A look at what we're building — pictures, videos, and experiments from the TRILLA TECH lab.</p>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Cards are automatically rendered from projects.js -->
       </div>
     </section>
 
@@ -395,8 +656,13 @@
         <h2>Let's build something <span class="gradient-text">together</span></h2>
         <p>We're early-stage and hungry to collaborate. Tell us what you're working on — we'll respond within 24 hours with honest thoughts and next steps.</p>
         <div class="cta-buttons">
-          <a href="#" class="btn btn-primary"><i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Book a call</a>
-          <a href="#" class="btn btn-outline"><i class="fas fa-envelope" style="margin-right: 8px;"></i> hello@trillatech.com</a>
+          <button class="btn btn-primary" onclick="openModal()"><i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Start a conversation</button>
+          <a href="tel:+233207431357" class="btn btn-outline"><i class="fas fa-phone-alt" style="margin-right: 8px;"></i> +233 20 743 1357</a>
+        </div>
+        <div style="margin-top: 1.5rem; position: relative; z-index: 2;">
+          <a href="mailto:hello@trillatech.com" style="color: #A0B0C0; text-decoration: none; font-size: 0.95rem;">
+            <i class="fas fa-envelope" style="margin-right: 6px;"></i> hello@trillatech.com
+          </a>
         </div>
       </div>
     </section>
@@ -416,28 +682,207 @@
       </div>
       <div class="footer-col">
         <h4>Services</h4>
-        <a href="#">AI & Machine Learning</a>
-        <a href="#">Cloud & DevOps</a>
-        <a href="#">Web & Mobile Apps</a>
-        <a href="#">Data & Analytics</a>
+        <a href="#services">AI & Machine Learning</a>
+        <a href="#services">Cloud & DevOps</a>
+        <a href="#services">Web & Mobile Apps</a>
+        <a href="#services">Data & Analytics</a>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="#">About</a>
-        <a href="#">Careers</a>
-        <a href="#">Blog</a>
+        <a href="#projects">Projects</a>
+        <a href="#principles">Our approach</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Connect</h4>
-        <a href="#">hello@trillatech.com</a>
-        <a href="#">Book a call</a>
-        <a href="#">LinkedIn</a>
+        <a href="tel:+233207431357"><i class="fas fa-phone-alt" style="margin-right: 6px;"></i> +233 20 743 1357</a>
+        <a href="mailto:hello@trillatech.com"><i class="fas fa-envelope" style="margin-right: 6px;"></i> hello@trillatech.com</a>
+        <a href="https://wa.me/233207431357" target="_blank" rel="noopener"><i class="fab fa-whatsapp" style="margin-right: 6px;"></i> WhatsApp us</a>
       </div>
     </div>
     <div class="footer-bottom">
       &copy; 2025 TRILLA TECH. All rights reserved. Built with <i class="fas fa-heart" style="color: #7B5CFF;"></i> for what's next.
     </div>
   </footer>
+
+  <!-- ====== CONTACT MODAL (WhatsApp) ====== -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+      <h3>Start a <span class="gradient-text">conversation</span></h3>
+      <p class="modal-sub">Fill this in — we'll open WhatsApp with your message ready to send.</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required placeholder="Jane Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email or phone</label>
+          <input type="text" id="email" name="email" required placeholder="jane@company.com or 024...">
+        </div>
+        <div class="form-group">
+          <label for="message">What are you building?</label>
+          <textarea id="message" name="message" required placeholder="A short description of your project, timeline, and goals..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary modal-submit">
+          <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Send via WhatsApp
+        </button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+
+      <div class="modal-divider">or call us directly</div>
+      <a href="tel:+233207431357" class="phone-link-box">
+        <i class="fas fa-phone-alt"></i> +233 20 743 1357
+      </a>
+    </div>
+  </div>
+
+  <!-- ====== VIDEO MODAL ====== -->
+  <div class="video-modal-overlay" id="videoModal">
+    <div class="video-modal-box">
+      <button class="video-modal-close" onclick="closeVideo()" aria-label="Close video">
+        <i class="fas fa-times"></i>
+      </button>
+      <iframe id="videoFrame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script>
+    /* ====== RENDER PROJECTS ====== */
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderProjects() {
+      if (typeof projects === 'undefined' || !projects.length) {
+        projectsGrid.innerHTML = '<p style="color:#A0B0C0; grid-column: 1/-1; text-align:center;">Projects coming soon.</p>';
+        return;
+      }
+
+      projectsGrid.innerHTML = projects.map((p, i) => {
+        const hasVideo = p.video && p.video.trim() !== '';
+        const tags = (p.tags || []).map(t => `<span class="project-tag">${t}</span>`).join('');
+        const imageHTML = p.image
+          ? `<img src="${p.image}" alt="${p.title}" loading="lazy">`
+          : `<div style="width:100%;height:100%;background:#0B1017;display:flex;align-items:center;justify-content:center;color:#24303C;font-size:2rem;"><i class="fas fa-image"></i></div>`;
+        const playHTML = hasVideo
+          ? `<div class="project-play"><i class="fas fa-play"></i></div>`
+          : '';
+
+        return `
+          <div class="project-card">
+            <div class="project-media ${hasVideo ? 'has-video' : ''}" ${hasVideo ? `onclick="openVideo('${p.video}')"` : ''}>
+              ${imageHTML}
+              ${playHTML}
+            </div>
+            <div class="project-body">
+              <div class="project-tags">${tags}</div>
+              <h3>${p.title}</h3>
+              <p>${p.description}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderProjects();
+
+    /* ====== VIDEO MODAL ====== */
+    const videoModal = document.getElementById('videoModal');
+    const videoFrame = document.getElementById('videoFrame');
+
+    function openVideo(url) {
+      // Support YouTube watch URLs, youtu.be, or direct embed URLs
+      let embedUrl = url;
+      if (url.includes('youtube.com/watch')) {
+        const id = new URL(url).searchParams.get('v');
+        embedUrl = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      } else if (url.includes('youtu.be/')) {
+        const id = url.split('youtu.be/')[1].split('?')[0];
+        embedUrl = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      } else if (url.includes('youtube.com/embed/') && !url.includes('autoplay')) {
+        embedUrl = `${url}${url.includes('?') ? '&' : '?'}autoplay=1`;
+      }
+
+      videoFrame.src = embedUrl;
+      videoModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideo() {
+      videoModal.classList.remove('active');
+      videoFrame.src = '';
+      document.body.style.overflow = '';
+    }
+
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideo();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (videoModal.classList.contains('active')) closeVideo();
+        if (modal.classList.contains('active')) closeModal();
+      }
+    });
+
+    /* ====== CONTACT MODAL ====== */
+    const modal = document.getElementById('contactModal');
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const YOUR_WHATSAPP_NUMBER = '233207431357';
+
+    function openModal() {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      status.textContent = '';
+      status.className = 'form-status';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !contact || !message) {
+        status.textContent = 'Please fill in all fields.';
+        status.className = 'form-status error';
+        return;
+      }
+
+      const text =
+        `Hello TRILLA TECH! 👋\n\n` +
+        `*Name:* ${name}\n` +
+        `*Contact:* ${contact}\n\n` +
+        `*Project:*\n${message}`;
+
+      const waUrl = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+      status.textContent = 'Opening WhatsApp...';
+      status.className = 'form-status success';
+
+      window.open(waUrl, '_blank');
+
+      setTimeout(() => {
+        form.reset();
+        closeModal();
+      }, 1200);
+    });
+  </script>
 
 </body>
 </html>
