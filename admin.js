@@ -4,7 +4,7 @@
 // Uses a GitHub Fine-Grained Token stored in localStorage.
 // ============================================
 
-const GH_OWNER = 'YOUR_GITHUB_USERNAME';   // <-- change this
+const GH_OWNER = 'Myltrilla';   // <-- change this
 const GH_REPO  = 'trillatech';             // <-- change if your repo has another name
 const GH_BRANCH = 'main';
 const PROJECTS_PATH = 'projects.js';
